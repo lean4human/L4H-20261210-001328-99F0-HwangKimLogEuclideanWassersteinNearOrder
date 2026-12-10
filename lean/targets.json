@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-001328-99F0-HwangKimLogEuclideanWassersteinNearOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge 1$ and $n\\ge 2$ be integers, $\\mathbb P_m$ the cone of complex Hermitian positive definite $m\\times m$ matrices, $\\mathbb A=(A_1,\\ldots,A_n)\\in\\mathbb P_m^n$, and $\\omega=(w_1,\\ldots,w_n)$ a positive probability vector. For $X,Y\\in\\mathbb P_m$, define the metric geometric mean and the near-order relation by\n$$\nX\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2},\\qquad\nX\\preceq Y\\iff I_m\\le X^{-1}\\#Y,\n$$\nwhere $\\le$ is the Loewner order. Define the log-Euclidean mean by\n$$\n\\mathrm{LE}(\\omega;\\mathbb A)=\\exp\\!\\left(\\sum_{j=1}^{n}w_j\\log A_j\\right).\n$$\nThe Wasserstein barycenter is the unique positive definite minimizer\n$$\n\\Omega(\\omega;\\mathbb A)=\\operatorname*{arg\\,min}_{X\\in\\mathbb P_m}\\sum_{j=1}^{n} w_j d_W(X,A_j)^2,\n$$\nwhere the Bures–Wasserstein distance is\n$$\nd_W(X,Y)=\\left[\\operatorname{tr}(X+Y)-2\\operatorname{tr}\\left((X^{1/2}YX^{1/2})^{1/2}\\right)\\right]^{1/2}.\n$$\nAll matrix powers, logarithms and exponentials are defined by spectral functional calculus.\n\nIs it true for every such $m,n,\\mathbb A,\\omega$ that\n$$\n\\mathrm{LE}(\\omega;\\mathbb A)\\preceq\\Omega(\\omega;\\mathbb A)?\n$$",
+          "title": "Hwang–Kim’s near-order question for the log-Euclidean mean and Wasserstein barycenter",
+          "value": "Equation (4.13) gives weak log-majorization of the log-Euclidean mean by the Wasserstein barycenter. The question asks whether it can be strengthened to the near-order relation of (3.5)."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 1$、$n\\ge 2$ 为整数，$\\mathbb P_m$ 为复 $m\\times m$ 厄米正定矩阵构成的锥，$\\mathbb A=(A_1,\\ldots,A_n)\\in\\mathbb P_m^n$，且 $\\omega=(w_1,\\ldots,w_n)$ 为正概率向量。对 $X,Y\\in\\mathbb P_m$，定义度量几何均值与近序关系\n$$\nX\\#Y=X^{1/2}(X^{-1/2}YX^{-1/2})^{1/2}X^{1/2},\\qquad\nX\\preceq Y\\iff I_m\\le X^{-1}\\#Y,\n$$\n其中 $\\le$ 表示 Loewner 序。定义对数欧氏均值\n$$\n\\mathrm{LE}(\\omega;\\mathbb A)=\\exp\\!\\left(\\sum_{j=1}^{n}w_j\\log A_j\\right).\n$$\nWasserstein 重心为下列最小化问题的唯一正定解\n$$\n\\Omega(\\omega;\\mathbb A)=\\operatorname*{arg\\,min}_{X\\in\\mathbb P_m}\\sum_{j=1}^{n} w_j d_W(X,A_j)^2,\n$$\n其中 Bures–Wasserstein 距离为\n$$\nd_W(X,Y)=\\left[\\operatorname{tr}(X+Y)-2\\operatorname{tr}\\left((X^{1/2}YX^{1/2})^{1/2}\\right)\\right]^{1/2}.\n$$\n矩阵幂、对数与指数均由谱函数演算定义。\n\n对上述所有 $m,n,\\mathbb A,\\omega$，是否恒有\n$$\n\\mathrm{LE}(\\omega;\\mathbb A)\\preceq\\Omega(\\omega;\\mathbb A)?\n$$",
+          "title": "Hwang–Kim 关于对数欧氏均值与 Wasserstein 重心的近序比较问题",
+          "value": "式 (4.13) 给出对数欧氏均值与 Wasserstein 重心之间的弱对数主序关系。本题询问能否将该关系加强为式 (3.5) 定义的近序关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinmi Hwang",
+          "Sejong Kim"
+        ],
+        "locator": "§6, printed and PDF p. 17, final unnumbered displayed open question and the preceding paragraph beginning “It would be an interesting problem to study whether the weak log-majorization relation generalizes to the near-order or entrywise eigenvalue relation.”",
+        "path": "README.md",
+        "prior_credit": "Hwang and Kim pose the question in their 2024 preprint. They attribute the weak log-majorization comparison (4.13) to Bhatia, Jain and Lim. TrureTuring’s fixed declaration D5.S3.Quantum.Matrix.HwangKimNearOrderRefutation.result at b253d330cf4d798996da941c53ba792e34f46e40 refutes the full universal near-order assertion using two positive definite matrices of size 2 with equal weights.",
+        "revision": "95eb02a4c66214a5d9b3249d410e24381a36ee32",
+        "sha256": "18c7291e37498ae53549aae97df7f3f915dfd5e47afacfa0e6b65ffa4663814a"
+      },
+      "state": "preparing",
+      "target_digest": "25c4ca6878082656e36abe67bdd2b253a8289f7a6d5d6ec9d26c277ca581dc92"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "式 (4.13) 给出对数欧氏均值与 Wasserstein 重心之间的弱对数主序关系。本题询问能否将该关系加强为式 (3.5) 定义的近序关系。"
         }
       },
+      "review": {
+        "boundary_cases": "m=1 与 n=2 均在范围内，奇异矩阵与零权重在正定性和严格正权重条件下排除。重心的比较包含所有正定竞争者。",
+        "correspondence": {
+          "conclusion": "Lean 的 wishpool_target_prop 固定肯定方向。给定任意满足假设的数据，对数欧氏均值的逆与 Wasserstein 重心的度量几何均值在 Loewner 序下大于等于恒等矩阵。",
+          "correspondence": "冻结 README 的逐条原串与冻结 Target 的对应定义或目标均可逐字定位。英文请求与冻结题面一致，中文请求保留相同数学范围和公式。",
+          "definitions": "度量几何均值取 (2.1) 的半权重，近序采用 (3.5)，对数欧氏均值采用 (4.10)，距离采用第 2 节第 4 页的迹式，重心采用档案引用的 Bhatia–Jain–Lim 式 (2) 的多元最小二乘定义。",
+          "hypotheses": "矩阵维数至少为一，输入个数至少为二。每个输入是同维复厄米正定矩阵，实权重逐个严格为正且总和为一。",
+          "reviewer": "site-review-7xOOqxjD8eLOx1zBnQPYDeAjZrCINldTuO37KbGwAEo",
+          "scope": "第 17 页并列提及逐项特征值关系。该子问采用式 (3.8) 的逐项比较。第 9 页 Remark 3.8(2) 对式 (3.9) 的逆蕴含另行提问。",
+          "source_statement": "第 6 节第 17 页最后一个未编号显示式询问对数欧氏均值是否总近序于 Wasserstein 重心。第 4 节 (4.13) 给出作为背景的弱对数主序。"
+        },
+        "dependencies": "目标仅导入 Mathlib，重心的数学解释使用任意允许数据下的存在唯一性。候选否证导入固定 TrureTuring 定理 result，其调用由题仓 CI 验证。",
+        "domains": "矩阵以 Fin m 为两个指标并取复数元素。以 Fin n 枚举 n 个输入及其对应的实数权重，逐项要求 Matrix.PosDef。",
+        "evidence": {
+          "audit_sha256": "6233cdc09c4b3d18327bfe305c9557c2e2eb1ff14578eae14608036b1be7038d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f2cfa68fb400b0a7f41cc72b76ee3eca741a1982ac6c620cf692136ac3eaa0a"
+        },
+        "nonvacuity": "对任意允许维数和输入个数，取恒等矩阵族和均匀权重即可满足假设。固定上游否证在两个实际严格正定的二阶矩阵和等权处实例化目标。",
+        "preparer": "site-publication-95eb02a4c66214a5d9b3249d410e24381a36ee32",
+        "reviewer": "site-review-7xOOqxjD8eLOx1zBnQPYDeAjZrCINldTuO37KbGwAEo",
+        "source_sha256": "18c7291e37498ae53549aae97df7f3f915dfd5e47afacfa0e6b65ffa4663814a",
+        "target_digest": "25c4ca6878082656e36abe67bdd2b253a8289f7a6d5d6ec9d26c277ca581dc92"
+      },
       "source": {
         "authors": [
           "Jinmi Hwang",
@@ -35,7 +59,7 @@
         "revision": "95eb02a4c66214a5d9b3249d410e24381a36ee32",
         "sha256": "18c7291e37498ae53549aae97df7f3f915dfd5e47afacfa0e6b65ffa4663814a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25c4ca6878082656e36abe67bdd2b253a8289f7a6d5d6ec9d26c277ca581dc92"
     }
   }

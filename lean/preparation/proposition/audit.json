@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and tuples of length two are included. Singular inputs and zero-dimensional matrices are outside the domain.",
+      "clause": "finite-positive-definite-matrix-domain",
+      "conclusion": "The universal comparison therefore applies to tuples in the n-fold product of the complex positive definite cone.",
+      "definitions": "Fin m indexes both matrix axes and ℂ specifies the entries. Matrix.PosDef is strict positivity for Hermitian matrices.",
+      "dependencies": "The domain is expressed using Mathlib matrix and finite-index types and the matrix positivity predicate.",
+      "hypotheses": "Every one of the n matrix inputs is required to satisfy PosDef at the common matrix size.",
+      "nonvacuity": "For each admitted size and tuple length, the constant identity tuple is an admissible matrix family.",
+      "quantifiers": "The proposition ranges over every natural matrix size m with 1 ≤ m and every natural tuple length n with 2 ≤ n.",
+      "scope_and_credit": "Hwang–Kim §2 p. 3 supplies the finite complex cone. The weighted n-mean convention on p. 16 supplies n ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are excluded and unequal weights are allowed. The number of coordinates is the same n as the number of input matrices.",
+      "clause": "positive-probability-weights",
+      "conclusion": "The same admissible weight vector scales the terms of the log-Euclidean mean and the Wasserstein objective.",
+      "definitions": "A positive probability vector consists of real coordinates with each coordinate positive and the total equal to one.",
+      "dependencies": "Fin n supplies exactly n summands for the finite sum. The source cites the positive probability simplex in §4 p. 9.",
+      "hypotheses": "The target includes both the family of hypotheses 0 < w j and the equation that the sum of all n coordinates is one.",
+      "nonvacuity": "Uniform weights 1/n are positive and sum to one for each admitted n. The fixed refutation instantiates n = 2.",
+      "quantifiers": "The target universally quantifies over every weight map from Fin n to ℝ and checks the strict inequality separately for each coordinate.",
+      "scope_and_credit": "The full positive simplex belongs to Hwang–Kim’s source formulation. The refutation uses its equal-weight instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a scalar positive input the same functional calculus specializes to the ordinary geometric mean of two numbers.",
+      "clause": "metric-geometric-mean",
+      "conclusion": "The target implements the t = 1/2 instance of the metric geometric mean by three occurrences of the positive half power and two negative half powers.",
+      "definitions": "The product is the congruence of the positive square root of A⁻¹ᐟ² B A⁻¹ᐟ² by the two factors A¹ᐟ².",
+      "dependencies": "The target uses Mathlib CFC.rpow under the matrix operator-norm scope for the matrix powers in the congruence.",
+      "hypotheses": "Positive definiteness gives an invertible first matrix for the negative half power and makes the inner congruence positive definite.",
+      "nonvacuity": "Identity matrices are admitted and every half power in this instance equals identity.",
+      "quantifiers": "The auxiliary formula applies to two matrices of the same finite complex size, with its indicated positive definite arguments.",
+      "scope_and_credit": "Hwang–Kim §2 (2.1) gives the weighted metric geometric mean. Its following sentence fixes the half weight for the binary symbol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the Loewner lower bound is permitted. The matrix inverse in this use is the genuine inverse of a positive definite operand.",
+      "clause": "near-order",
+      "conclusion": "The direction in Hwang–Kim (3.5), A⁻¹ # B ≥ I, is written as 1 ≤ geometricMean A⁻¹ B.",
+      "definitions": "The identity is a Loewner lower bound for the metric geometric mean of the inverse of the first operand and the second operand.",
+      "dependencies": "The MatrixOrder and ComplexOrder scopes select the matrix comparison. The auxiliary geometricMean supplies the half-weight mean.",
+      "hypotheses": "The source defines the relation on the positive definite cone. The two mean definitions give matrices of that type for admissible data.",
+      "nonvacuity": "For two identity operands the geometric mean is identity, so the defining inequality is attained with equality.",
+      "quantifiers": "The relation takes an ordered pair of equal-sized matrices. In the target, the first operand is LE and the second is Ω.",
+      "scope_and_credit": "Hwang–Kim §3 (3.5) cites Dumitru and Franco for near order. Remark 3.8 distinguishes the eigenvalue comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same expression covers commuting inputs, repeated inputs and scalar matrices within the universal statement.",
+      "clause": "log-euclidean-mean",
+      "conclusion": "The exponential of the weighted sum gives the positive definite log-Euclidean mean of equation (4.10).",
+      "definitions": "The logarithm is applied to each input by spectral functional calculus and the exponential to the resulting weighted matrix sum.",
+      "dependencies": "The target uses Mathlib cfc Real.log, real scalar multiplication, finite summation, and cfc Real.exp.",
+      "hypotheses": "All logarithm arguments are positive definite and hence have positive spectrum. The real-weighted sum of the logarithms is self-adjoint.",
+      "nonvacuity": "For an identity tuple the logarithms are zero and the resulting mean is the identity of the common matrix size.",
+      "quantifiers": "For any admissible tuple length, the sum ranges over each matrix and its associated real weight exactly once.",
+      "scope_and_credit": "The expression is Hwang–Kim §4 (4.10), p. 9. The earlier comparison in (4.13) provides the motivating weak log-majorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two arguments can coincide, in which case the trace difference is zero and the distance is zero.",
+      "clause": "bures-wasserstein-distance",
+      "conclusion": "The formula yields a real distance and its square is used in the positive definite minimization objective.",
+      "definitions": "It is the real square root of the trace of X + Y minus twice the trace of the positive square root of X¹ᐟ² Y X¹ᐟ².",
+      "dependencies": "The target uses real spectral powers, trace real parts and Real.sqrt. The trace real parts preserve the source values on the admissible domain.",
+      "hypotheses": "In the domain of the source, the traces are real and the Bures–Wasserstein radicand is nonnegative.",
+      "nonvacuity": "For the identity pair, the positive square root of the inner congruence is identity, which makes the formula well-defined at zero.",
+      "quantifiers": "The distance expression takes two matrices of the same finite size, which in each objective term are a positive definite candidate and an input.",
+      "scope_and_credit": "The trace-distance formula is in Hwang–Kim §2 p. 4. It is the distance used in the archived multivariate least-squares definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimization is over positive definite matrices. Its quantifier encompasses every such competitor, including X itself.",
+      "clause": "wasserstein-positive-definite-minimizer",
+      "conclusion": "Classical.epsilon selects the matrix satisfying the global minimizer predicate. Existence and uniqueness on the admitted domain identify that selection with Ω.",
+      "definitions": "The Wasserstein barycenter is the unique global minimizer of the weighted sum of squared Bures–Wasserstein distances over P_m.",
+      "dependencies": "The choice expression depends on the exact weighted squared distance and the universal competitor predicate. Existence and uniqueness are the mathematical facts that justify this representation.",
+      "hypotheses": "The definition is used for a finite family of positive definite input matrices with strictly positive weights adding to one.",
+      "nonvacuity": "The multivariate least-squares definition has a unique minimizer on the admitted domain. At the fixed disproof instance the upstream witness identifies the selected matrix.",
+      "quantifiers": "The candidate X is positive definite and the objective at X must be at most the objective at every positive definite Y of the same size.",
+      "scope_and_credit": "The archive attributes the multivariate argmin to Bhatia–Jain–Lim arXiv:1803.03357 p. 1 (2). Hwang–Kim §2 p. 4 gives the binary case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal statement includes the two-input two-dimensional case. A failure at this admissible instance falsifies the affirmative assertion.",
+      "clause": "universal-near-order-question",
+      "conclusion": "The frozen target is the affirmative universal assertion from the final open display, with LE on the left and Ω on the right.",
+      "definitions": "The first argument of nearOrder is the spectral log-Euclidean mean and its second argument is the positive definite Wasserstein least-squares barycenter.",
+      "dependencies": "The source declaration at lines 148–154 matches the target structure. Its result at lines 921–933 proves the negation and is called by the candidate Solution.lean.",
+      "hypotheses": "The universal assertion carries positivity of every input and every weight, normalization of the weights and both integer lower bounds.",
+      "nonvacuity": "The fixed upstream result applies claim at m = n = 2, with two positive definite inputs and real weights 1/2.",
+      "quantifiers": "All finite sizes, tuple lengths, admissible weights and positive definite matrix inputs are quantified. The rightmost relation follows those hypotheses.",
+      "scope_and_credit": "The preprint attributes the question to Hwang and Kim. The separate eigenvalue question and the later TrureTuring refutation each have their own recorded coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f2cfa68fb400b0a7f41cc72b76ee3eca741a1982ac6c620cf692136ac3eaa0a",
+  "repository": "lean4human/L4H-20261210-001328-99F0-HwangKimLogEuclideanWassersteinNearOrder",
+  "reviewer_operation": "site-review-7xOOqxjD8eLOx1zBnQPYDeAjZrCINldTuO37KbGwAEo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the entire affirmative finite-dimensional question from Hwang–Kim §6 p. 17. The eight anchored clauses check the complex matrix cone, dimensions, input count, weight positivity and normalization, the half-weight geometric mean, near order, the spectral log-Euclidean expression, the Bures–Wasserstein distance, the positive definite global minimizer, and the order of the final operands. Equation (4.13) establishes the antecedent comparison in the motivating discussion. The neighboring entrywise eigenvalue question and Remark 3.8(2) ask separate questions. The original authors’ question, the prior comparison, and the fixed TrureTuring disproof have separate attribution.",
+  "source_digest": "18c7291e37498ae53549aae97df7f3f915dfd5e47afacfa0e6b65ffa4663814a",
+  "target_id": "proposition"
+}
